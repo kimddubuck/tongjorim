@@ -27,6 +27,7 @@ h1, h2 { margin: 0px; line-height: 1.25; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 10px 16px; border-radius: 12px; border: 2px solid var(--outline); background: var(--brand); color: var(--on-brand); font-weight: 800; text-align: center; box-shadow: 0 3px 0 var(--outline); transition: transform 0.08s, box-shadow 0.08s; }
 .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--outline); }
 .btn.ghost { color: var(--ink); background: var(--card); box-shadow: 0 2px 0 var(--line); border-color: var(--line); font-weight: 700; }
+.linkish { border: 0px; background: none; padding: 0px; color: var(--blue); font-weight: 800; text-decoration: underline; font-size: inherit; }
 @keyframes burn { 
   100% { background-position: 0px 0px, 300% 0px; }
 }
@@ -142,6 +143,18 @@ h1, h2 { margin: 0px; line-height: 1.25; }
   0% { transform: rotate(-14deg); }
   50% { transform: rotate(14deg); }
 }
+@keyframes spd-stream { 
+  0% { transform: translateX(0px); opacity: 1; }
+  100% { transform: translateX(calc(var(--d) * 8px)); opacity: 0.15; }
+}
+@keyframes mflowPulse { 
+  0%, 100% { opacity: 1; background: rgb(255, 180, 58); }
+  50% { opacity: 0.3; background: var(--brand); }
+}
+@keyframes mstepBlink { 
+  0%, 100% { border-color: rgb(255, 180, 58); background: rgba(242, 169, 59, 0.12); box-shadow: rgba(255, 180, 58, 0.75) 0px 0px 22px; }
+  50% { border-color: rgba(242, 169, 59, 0.12); background: transparent; box-shadow: none; }
+}
 /* 공개 페이지: 아래 탭 없음 (앱의 여백 규칙 중 var()·env() 섞인 줄임말은 CSSOM 이 비워 버려서 여기서 다시 적는다) */
 .panels { padding: calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); }
 .agenda-sum { padding-bottom: 16px; }
@@ -160,16 +173,24 @@ h1, h2 { margin: 0px; line-height: 1.25; }
     <div class="agenda-bar"><div class="seg agenda-seg"><button type="button" data-view="sum" aria-pressed="true">📋 한 장 요약</button><button type="button" data-view="src" aria-pressed="false">📄 원문</button></div>
       <a class="pill" href="full.html" target="_blank" rel="noopener">크게 보기 ↗</a></div>
     <div class="agenda-sum">
+    
     <section class="card result-card">
       <p class="muted small" style="margin:0">2026년 개선안건 · 핵심 요약</p>
       <h1 class="result-big">쌓이기만 하던 회비를 우리한테 돌려준다</h1>
-      <p class="small" style="margin:0 0 8px"><span class="ph">생일비 5만원 ·</span> <span class="ph">모임 지원 최소 20만원 ·</span> <span class="ph">이번에 1인당 10만원 환급.</span> 그래도 경조사 여윳돈 187만원은 남는다. <span class="ph">공지는 메일로도,</span> <span class="ph">관리는 앱으로.</span></p>
+      <p class="small" style="margin:0 0 8px"><span class="ph">생일비 5만원 ·</span> <span class="ph">모임 지원 최소 20만원 ·</span> <span class="ph">이번에 1인당 10만원 환급.</span> 그래도 경조사 여윳돈 187만원은 남는다. <span class="ph">모임·투표 관리는 앱으로.</span></p>
       <div class="vlist"><div class="vrow"><span class="vno">1</span><div class="grow"><span class="ph"><b>생일비 인상</b></span> <span class="ph small muted">6장 1조 4항</span>
-    <div class="small"><span class="ph"><span class="muted">3만원</span> →</span> <b class="ok"><span class="ph">5만원</span></b></div><div class="small muted">💡 모임에 못 나오는 친구도 1년에 한 번은 모두 받는 혜택</div></div></div><div class="vrow"><span class="vno">2</span><div class="grow"><span class="ph"><b>분기모임 지원금 인상</b></span> <span class="ph small muted">5장 3조</span>
-    <div class="small"><span class="ph"><span class="muted">1인당 1만원</span> →</span> <b class="ok"><span class="ph">최소 20만원,</span> <span class="ph">10명 넘으면 1인당 2만원</span></b></div><div class="small muted">💡 적게 모여도 20만원은 보장, <span class="ph">많이 모이면 더 지원.</span> <span class="ph">오는 만큼 이득</span></div></div></div><div class="vrow"><span class="vno">3</span><div class="grow"><span class="ph"><b>생일비 언제 줄까</b></span> <span class="ph small muted">6장 1조 4항 (시기 추가)</span>
-    <div class="small"><span class="ph">🎂 생일 달에 바로 <span class="muted">또는</span></span> <span class="ph">🗓️ 연말에 한 번에</span></div><div class="small muted">💡 생일 달은 생일 느낌이 확실하고, 연말은 총무 일이 1년에 한 번</div></div></div><div class="vrow"><span class="vno">4</span><div class="grow"><span class="ph"><b>쌓인 회비 환급</b></span> <span class="ph small muted">7장 1조</span>
-    <div class="small"><span class="ph"><span class="muted">규정 없음</span> →</span> <b class="ok"><span class="ph">이번 1회 1인당 10만원</span></b></div><div class="small muted">💡 돌려주고도 경조사 여윳돈 187만원(30만원짜리 약 6건)은 남긴다</div></div></div><div class="vrow"><span class="vno">5</span><div class="grow"><span class="ph"><b>공지는 메일로도, 관리는 동기모임 앱으로</b></span> <span class="ph small muted">3장 2조 3항</span>
-    <div class="small"><span class="ph"><span class="muted">카톡 단톡방 공지만</span> →</span> <b class="ok">카톡 + 회사 인터넷메일 공지, 모임·투표·회원 정보는 앱(통조림)에서</b></div><div class="small muted">💡 카톡 공지가 묻혀서 투표율이 낮다. <span class="ph">메일로 한 번 더 알리고,</span> 앱에서 안 찍은 사람까지 보이게 챙긴다</div></div></div></div>
+    <div class="small"><span class="ph"><span class="muted">3만원</span> →</span> <b class="ok"><span class="ph">5만원</span></b></div><div class="small muted">💡 모임에 못 나오는 친구도 1년에 한 번은 모두 받는 혜택</div>
+    </div></div><div class="vrow"><span class="vno">2</span><div class="grow"><span class="ph"><b>분기모임 지원금 인상</b></span> <span class="ph small muted">5장 3조</span>
+    <div class="small"><span class="ph"><span class="muted">1인당 1만원</span> →</span> <b class="ok"><span class="ph">최소 20만원,</span> <span class="ph">10명 넘으면 1인당 2만원</span></b></div><div class="small muted">💡 적게 모여도 20만원은 보장, <span class="ph">많이 모이면 더 지원.</span> 지원금은 모임 한 번에 딱 한 번 나오고 1·2·3차 어디에 쓰든 자유</div>
+    </div></div><div class="vrow"><span class="vno">3</span><div class="grow"><span class="ph"><b>오기로 한 불참자도 인원에 포함</b></span> <span class="ph small muted">5장 3조 (인원 기준 추가)</span>
+    <div class="small"><span class="ph"><span class="muted">규정 없음</span> →</span> <b class="ok">온다고 했다가 못 온 사람도 모임비 인원수에 넣는다</b></div><div class="small muted"><span class="ph">💡 기준은 참석 예정자.</span> 11명이 오기로 했는데 당일 1명 빠져도 11명 기준 22만원. 처음부터 안 온다고 한 사람은 해당 없다</div>
+    </div></div><div class="vrow"><span class="vno">4</span><div class="grow"><span class="ph"><b>쌓인 회비 환급</b></span> <span class="ph small muted">7장 1조</span>
+    <div class="small"><span class="ph"><span class="muted">규정 없음</span> →</span> <b class="ok">이번 1회 1인당 10만원 (크리스마스 때 지급)</b></div><div class="small muted">💡 돌려주고도 경조사 여윳돈 187만원(30만원짜리 약 6건)은 남긴다</div>
+    </div></div><div class="vrow"><span class="vno">5</span><div class="grow"><span class="ph"><b>투표 미참여 = 무효표</b></span> <span class="ph small muted">7장 1조 (의결 기준)</span>
+    <div class="small"><span class="ph"><span class="muted">전체 인원의 1/2 이상 찬성</span> →</span> <b class="ok">투표 안 한 사람은 인원수에서 빼고 결과를 낸다</b></div><div class="small muted">💡 19명 중 3명이 안 하면 16명 기준으로 찬반을 센다. 몇 명 때문에 투표가 계속 늘어지는 걸 막는다</div>
+    </div></div><div class="vrow"><span class="vno">6</span><div class="grow"><span class="ph"><b>통조림 앱, 어떻게 쓸까</b></span> <span class="ph small muted">3장 2조 3항 (회장 역할에 추가할지)</span>
+    <div class="small"><span class="ph">👑 회장이 챙긴다: 인사변동 때 회원들 근무지·조 바뀐 걸 앱에 넣으라고 관리 <span class="muted">또는</span></span> <span class="ph">🙂 따로 안 정한다: 지금처럼 그냥 쓴다</span></div><div class="small muted">💡 근무지·조가 안 맞으면 근무현황과 모임 날짜 추천이 틀어진다. <span class="ph">회장이 챙길지,</span> <span class="ph">각자 알아서 고칠지 정한다</span></div>
+    <button class="linkish small agenda-guide" data-guide="" type="button">📖 앱에 어떤 기능이 있나 · 사용법 보기</button></div></div></div>
       <p class="vote-how"><span class="ph">🗳️ 카톡 투표로 정한다 ·</span> <span class="ph"><b>19명 중 10명 이상 찬성</b>하면 통과</span> <span class="ph muted">(회칙 7장 1조)</span></p>
     </section>
     <section class="card app-card">
@@ -182,7 +203,7 @@ h1, h2 { margin: 0px; line-height: 1.25; }
     <section class="card heart-card">
       <h2 class="card-title">💌 이번 개선안에 담은 마음</h2>
       <p style="margin:0 0 8px">통장에 차곡차곡 쌓이기만 하던 돈, 이제 우리에게 돌려주려고 해요.</p>
-      <div class="heart-row"><span class="heart-ic">🎂</span><div><b>바빠서 못 오는 친구에게도</b><div class="small muted">생일만큼은 더 따뜻하게 <span class="tag">생일비 3만 → 5만원</span></div></div></div><div class="heart-row"><span class="heart-ic">🍻</span><div><b>시간 내서 와주는 친구에게는</b><div class="small muted">모임 지원을 넉넉하게 <span class="tag">최소 20만원 · 10명 초과시 1인당 2만원</span></div></div></div><div class="heart-row"><span class="heart-ic">💸</span><div><b>그리고 우리 모두에게</b><div class="small muted">그동안 함께 모은 돈을 나눠요 <span class="tag">쌓인 회비 환급</span></div></div></div><div class="heart-row"><span class="heart-ic">📱</span><div><b>카톡에 묻혀 못 본 친구도</b><div class="small muted">공지는 메일로 한 번 더, 모임은 앱에서 한눈에 <span class="tag">메일 공지 · 동기모임 앱</span></div></div></div>
+      <div class="heart-row"><span class="heart-ic">🎂</span><div><b>바빠서 못 오는 친구에게도</b><div class="small muted">생일만큼은 더 따뜻하게 <span class="tag">생일비 3만 → 5만원</span></div></div></div><div class="heart-row"><span class="heart-ic">🍻</span><div><b>시간 내서 와주는 친구에게는</b><div class="small muted">모임 지원을 넉넉하게 <span class="tag">최소 20만원 · 10명 초과시 1인당 2만원</span></div></div></div><div class="heart-row"><span class="heart-ic">💸</span><div><b>그리고 우리 모두에게</b><div class="small muted">그동안 함께 모은 돈을 나눠요 <span class="tag">쌓인 회비 환급</span></div></div></div><div class="heart-row"><span class="heart-ic">📱</span><div><b>카톡에 묻혀 못 본 친구도</b><div class="small muted">모임·투표는 앱에서 한눈에 <span class="tag">동기모임 앱</span></div></div></div>
       <p class="heart-end">오든 못 오든, 우리는 19명 모두 동기니까.</p>
     </section>
     <section class="card">
